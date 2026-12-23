@@ -1,0 +1,259 @@
+"use client";
+
+import { useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { useLanguage } from "@/context/LanguageContext";
+import {
+  certificationItems,
+  educationItems,
+  experienceItems,
+  leadershipAndMcItems,
+} from "@/data/journey";
+import { profile } from "@/data/profile";
+import { EDITORIAL_EASE, MotionReveal } from "@/components/MotionReveal";
+import SplitText from "@/components/SplitText";
+
+type JourneyTab = "experience" | "leadership" | "education";
+
+export function JourneySection() {
+  const { lang, t } = useLanguage();
+  const [activeTab, setActiveTab] = useState<JourneyTab>("experience");
+  const shouldReduceMotion = useReducedMotion();
+
+  const tabs: Array<{ id: JourneyTab; label: string }> = [
+    { id: "experience", label: t.journey.tabs.experience },
+    { id: "leadership", label: t.journey.tabs.leadership },
+    { id: "education", label: t.journey.tabs.education },
+  ];
+
+  const activeItems =
+    activeTab === "experience" ? experienceItems : leadershipAndMcItems;
+  const activeSummary = t.journey.tabSummaries[activeTab];
+
+  return (
+    <section
+      id="journey"
+      className="border-y border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] py-14 sm:py-16 md:py-20"
+    >
+      <div className="mx-auto max-w-[1080px] px-5 sm:px-8 md:px-10">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <div>
+            <MotionReveal>
+              <p className="text-[0.6875rem] leading-[1.2] font-semibold tracking-[0.12em] uppercase text-[var(--accent-text)] md:text-xs">
+                {t.journey.eyebrow}
+              </p>
+            </MotionReveal>
+
+            <SplitText
+              text={t.journey.heading}
+              tag="h2"
+              splitType="words"
+              effect="rise"
+              mask
+              trigger="view"
+              threshold={0.15}
+              rootMargin="-30px"
+              delay={45}
+              duration={0.85}
+              textAlign="left"
+              className="mt-3 block max-w-xl font-serif text-[1.875rem] leading-[1.15] font-medium tracking-[-0.01em] text-[var(--text-primary)] md:text-[2.375rem]"
+            />
+          </div>
+
+          <div
+            role="tablist"
+            aria-label={t.journey.heading}
+            className="no-scrollbar flex gap-6 overflow-x-auto border-b border-[var(--border-subtle)] sm:gap-7"
+          >
+            {tabs.map((tab) => {
+              const selected = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  id={`journey-tab-${tab.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  aria-controls={`journey-panel-${tab.id}`}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`relative inline-flex min-h-[44px] shrink-0 items-center pb-2.5 text-sm font-medium transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-text)] ${
+                    selected
+                      ? "text-[var(--text-primary)]"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                  }`}
+                >
+                  <span>{tab.label}</span>
+                  {selected && (
+                    <motion.span
+                      layoutId="journey-active-underline"
+                      transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
+                      className="absolute inset-x-0 bottom-0 h-[2px] bg-[var(--accent-text)]"
+                    />
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeTab}
+            id={`journey-panel-${activeTab}`}
+            role="tabpanel"
+            aria-labelledby={`journey-tab-${activeTab}`}
+            initial={
+              shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }
+            }
+            animate={
+              shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }
+            }
+            exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
+            className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10"
+          >
+            <aside className="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6">
+                <p className="text-[0.6875rem] font-semibold tracking-[0.12em] uppercase text-[var(--accent-text)]">
+                  {activeSummary.note}
+                </p>
+                <h3 className="mt-2 font-serif text-2xl leading-snug font-medium text-[var(--text-primary)]">
+                  {activeSummary.title}
+                </h3>
+                <p className="mt-3 text-sm leading-[1.68] text-[var(--text-secondary)]">
+                  {activeSummary.body}
+                </p>
+
+                <div className="mt-5 border-t border-[var(--border-subtle)] pt-4">
+                  <a
+                    href={profile.links.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[var(--accent-text)] transition-colors hover:text-[var(--accent-deep)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-text)]"
+                  >
+                    <span>{t.journey.linkedinFooter}</span>
+                    <ArrowUpRight className="h-4 w-4" strokeWidth={1.75} />
+                  </a>
+                </div>
+              </div>
+            </aside>
+
+            <div className="lg:col-span-8">
+              {activeTab !== "education" ? (
+                <div className="space-y-6 border-l border-[var(--border-subtle)] pl-5 sm:space-y-7 sm:pl-7">
+                  {activeItems.map((item) => (
+                    <article
+                      key={item.id}
+                      className="relative rounded-xl border border-[var(--border-subtle)]/80 bg-[var(--bg-primary)] p-5 transition-colors hover:border-[var(--accent-primary)]/60"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="absolute top-6 -left-[25.5px] h-2.5 w-2.5 rounded-full bg-[var(--accent-text)] ring-4 ring-[var(--bg-surface-alt)] sm:-left-[33.5px]"
+                      />
+
+                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                        <span className="text-xs font-semibold tracking-wider uppercase text-[var(--accent-text)]">
+                          {item.period}
+                        </span>
+                        {item.workMode && (
+                          <span className="rounded-md bg-[var(--bg-surface)] px-2 py-0.5 text-[0.6875rem] font-medium text-[var(--text-secondary)]">
+                            {item.workMode}
+                          </span>
+                        )}
+                        {item.category && (
+                          <span className="rounded-md bg-[var(--bg-surface)] px-2 py-0.5 text-[0.6875rem] font-medium text-[var(--accent-secondary-text)]">
+                            {item.category}
+                          </span>
+                        )}
+                      </div>
+
+                      <h3 className="mt-1.5 text-lg leading-snug font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
+                        {item.role[lang]}
+                      </h3>
+                      <p className="mt-0.5 text-sm font-medium text-[var(--text-secondary)]">
+                        {item.organization}
+                        {item.location ? ` · ${item.location}` : ""}
+                      </p>
+
+                      <p className="mt-2.5 max-w-[62ch] text-[0.9375rem] leading-[1.68] text-[var(--text-secondary)]">
+                        {item.summary[lang]}
+                      </p>
+
+                      {item.skills && item.skills.length > 0 && (
+                        <p className="mt-3 border-t border-[var(--border-subtle)]/70 pt-2.5 text-xs font-medium text-[var(--text-secondary)]">
+                          {item.skills.join(" · ")}
+                        </p>
+                      )}
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+                  <div className="space-y-4">
+                    <h3 className="text-xs font-semibold tracking-[0.12em] uppercase text-[var(--text-secondary)]">
+                      {t.journey.educationLabel}
+                    </h3>
+                    {educationItems.map((edu) => (
+                      <article
+                        key={edu.id}
+                        className="rounded-xl border border-[var(--border-subtle)]/80 bg-[var(--bg-primary)] p-5"
+                      >
+                        <span className="text-xs font-semibold tracking-wider uppercase text-[var(--accent-text)]">
+                          {edu.period}
+                        </span>
+                        <h4 className="mt-1.5 text-base font-semibold text-[var(--text-primary)]">
+                          {edu.institution}
+                        </h4>
+                        <p className="mt-0.5 text-sm font-medium text-[var(--text-secondary)]">
+                          {edu.program[lang]}
+                        </p>
+                        {edu.activities && (
+                          <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                            {t.journey.activitiesLabel}: {edu.activities}
+                          </p>
+                        )}
+                        {edu.skills && edu.skills.length > 0 && (
+                          <p className="mt-2.5 border-t border-[var(--border-subtle)]/70 pt-2 text-xs font-medium text-[var(--text-secondary)]">
+                            {edu.skills.join(" · ")}
+                          </p>
+                        )}
+                      </article>
+                    ))}
+                  </div>
+
+                  <div className="space-y-4">
+                    <h3 className="text-xs font-semibold tracking-[0.12em] uppercase text-[var(--text-secondary)]">
+                      {t.journey.certificationsLabel}
+                    </h3>
+                    {certificationItems.map((cert) => (
+                      <article
+                        key={cert.id}
+                        className="rounded-xl border border-[var(--border-subtle)]/80 bg-[var(--bg-primary)] p-5"
+                      >
+                        <span className="text-xs font-semibold tracking-wider uppercase text-[var(--accent-text)]">
+                          {cert.issued}
+                        </span>
+                        <h4 className="mt-1.5 text-base font-semibold text-[var(--text-primary)]">
+                          {cert.title}
+                        </h4>
+                        <p className="mt-0.5 text-sm font-medium text-[var(--text-secondary)]">
+                          {cert.issuer}
+                        </p>
+                        {cert.skills && cert.skills.length > 0 && (
+                          <p className="mt-2.5 border-t border-[var(--border-subtle)]/70 pt-2 text-xs font-medium text-[var(--text-secondary)]">
+                            {cert.skills.join(" · ")}
+                          </p>
+                        )}
+                      </article>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </section>
+  );
+}
