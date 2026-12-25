@@ -157,7 +157,7 @@ export function Navbar() {
                     className="flex min-h-[48px] items-center justify-between py-2.5 text-[0.9375rem] font-medium text-[var(--text-primary)] transition-colors hover:text-[var(--accent-text)]"
                   >
                     <span className="flex items-baseline gap-3">
-                      <span className="font-serif text-sm italic text-[var(--accent-text)]">
+                      <span className="font-sans text-xs font-semibold text-[var(--accent-text)] tabular-nums">
                         0{idx + 1}
                       </span>
                       <span>{item.label}</span>

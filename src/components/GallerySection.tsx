@@ -171,7 +171,7 @@ export function GallerySection() {
                       <p className="line-clamp-1 text-xs leading-snug font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-text)] sm:text-sm">
                         {item.title[lang]}
                       </p>
-                      <span className="shrink-0 font-serif text-xs italic text-[var(--accent-text)]">
+                      <span className="shrink-0 font-sans text-xs font-semibold text-[var(--accent-text)] tabular-nums">
                         {item.year}
                       </span>
                     </div>

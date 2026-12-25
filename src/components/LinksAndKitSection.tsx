@@ -49,7 +49,7 @@ export function LinksAndKitSection() {
     {
       id: "whatsapp",
       title: t.contact.whatsappTitle,
-      handle: "+62 877-1765-3313",
+      handle: "",
       description: t.contact.whatsappDesc,
       href: whatsappHref,
       icon: MessageCircle,

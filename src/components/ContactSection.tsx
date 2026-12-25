@@ -64,10 +64,7 @@ export function ContactSection() {
                 <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
                 <span>{t.contact.whatsappTitle}</span>
               </div>
-              <p className="mt-2 font-serif text-xl font-medium text-[var(--text-primary)]">
-                +62 877-1765-3313
-              </p>
-              <p className="mt-1.5 max-w-[46ch] text-sm leading-relaxed text-[var(--text-secondary)]">
+              <p className="mt-2.5 max-w-[46ch] text-sm leading-relaxed text-[var(--text-secondary)]">
                 {t.contact.whatsappDesc}
               </p>
               <div className="mt-5">

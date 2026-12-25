@@ -155,7 +155,7 @@ export function HeroSection() {
               key={item.value}
               className="bg-[var(--bg-surface-alt)] px-5 py-5"
             >
-              <p className="font-serif text-2xl font-semibold text-[var(--text-primary)] sm:text-[1.625rem]">
+              <p className="font-sans text-xl font-semibold tracking-tight text-[var(--text-primary)] tabular-nums sm:text-2xl">
                 {item.value}
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
