@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# local AI agent skills, PRD & raw source assets
+/.agents/
+/.claude/
+/prd/
+/skills-lock.json
+/image/
+/voice/
