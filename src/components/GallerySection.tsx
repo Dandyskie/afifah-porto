@@ -53,9 +53,9 @@ export function GallerySection() {
   }, [selectedItem]);
 
   return (
-    <section id="gallery" className="py-14 sm:py-16 md:py-20">
+    <section id="gallery" className="py-16 sm:py-20 md:py-24">
       <div className="mx-auto max-w-[1080px] px-5 sm:px-8 md:px-10">
-        <div className="flex flex-col justify-between gap-5 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <MotionReveal>
               <p className="text-[0.6875rem] leading-[1.2] font-semibold tracking-[0.12em] uppercase text-[var(--accent-text)] md:text-xs">
@@ -74,7 +74,7 @@ export function GallerySection() {
               delay={45}
               duration={0.85}
               textAlign="left"
-              className="mt-3 block font-serif text-[1.875rem] leading-[1.15] font-medium tracking-[-0.01em] text-[var(--text-primary)] md:text-[2.375rem]"
+              className="mt-3 block pb-1 font-serif text-[1.875rem] leading-[1.2] font-medium tracking-[-0.01em] text-[var(--text-primary)] md:text-[2.25rem]"
             />
           </div>
 
@@ -109,7 +109,7 @@ export function GallerySection() {
 
         <motion.div
           layout={!shouldReduceMotion}
-          className="mt-8 grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3"
+          className="mt-8 grid grid-cols-2 gap-4 sm:mt-10 sm:gap-6 md:grid-cols-3"
         >
           <AnimatePresence mode="popLayout">
             {visibleItems.map((item) => {
@@ -166,16 +166,16 @@ export function GallerySection() {
                     )}
                   </div>
 
-                  <div className="mt-3 px-0.5">
-                    <div className="flex items-center justify-between gap-2">
-                      <p className="line-clamp-1 text-xs font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-text)] sm:text-sm">
+                  <div className="mt-3 space-y-1 px-0.5">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <p className="line-clamp-1 text-xs leading-snug font-semibold text-[var(--text-primary)] transition-colors group-hover:text-[var(--accent-text)] sm:text-sm">
                         {item.title[lang]}
                       </p>
                       <span className="shrink-0 font-serif text-xs italic text-[var(--accent-text)]">
                         {item.year}
                       </span>
                     </div>
-                    <p className="mt-0.5 line-clamp-1 text-[0.6875rem] text-[var(--text-secondary)] sm:text-xs">
+                    <p className="line-clamp-1 text-[0.6875rem] leading-snug text-[var(--text-secondary)] sm:text-xs">
                       {item.role[lang]}
                     </p>
                   </div>
@@ -217,7 +217,7 @@ export function GallerySection() {
               <X className="h-5 w-5" strokeWidth={1.75} />
             </button>
 
-            <div className="relative aspect-[4/3] w-full bg-[var(--bg-surface)]">
+            <div className="relative aspect-[4/3] w-full overflow-hidden bg-[var(--bg-surface)]">
               {!failedImages[selectedItem.id] ? (
                 <Image
                   src={selectedItem.imageSrc}
@@ -225,7 +225,7 @@ export function GallerySection() {
                   fill
                   fetchPriority="low"
                   sizes="(max-width: 768px) 95vw, 672px"
-                  className="object-contain"
+                  className="object-cover object-center"
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center p-8 text-center">

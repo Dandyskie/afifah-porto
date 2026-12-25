@@ -3,6 +3,7 @@ import type { Lang } from "@/types/profile";
 export const ASSETS = {
   heroPortrait: "/images/hero-portrait.jpg",
   ogImage: "/og-image.png",
+  unisriLogo: "/logo/Unisri_logo.jpeg",
   voiceIntroDefault: "/audio/voice-intro.mp3",
   voiceIntroByLang: {
     en: "/audio/voice-intro-en.mp3",

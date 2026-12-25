@@ -6,14 +6,14 @@ export const profile: ProfileConfig = {
   fullName: "Afifah Ayu Izzah Az-Zahra",
   email: "affhayuia@gmail.com",
   location: "Surakarta, Central Java, Indonesia",
-  whatsappNumber: "6280000000000", // TODO_DEPLOY: Ganti dengan nomor WA aktif
+  whatsappNumber: "6287717653313",
   links: {
-    linkedin: "https://linkedin.com", // TODO_DEPLOY: Ganti URL LinkedIn asli
-    instagram: "https://instagram.com", // TODO_DEPLOY: Ganti URL Instagram asli
-    tiktok: "", // TODO_DEPLOY: Opsional — isi jika ingin menampilkan tautan TikTok
-    youtube: "", // TODO_DEPLOY: Opsional — isi jika ingin menampilkan tautan YouTube
-    pressPhotos: "", // TODO_DEPLOY: Opsional — tautan Google Drive Press Photos
-    cvPdf: "", // TODO_DEPLOY: Opsional — misal "/docs/cv-afifah-ayu.pdf"
+    linkedin: "https://www.linkedin.com/in/afifah-ayu-067b11416",
+    instagram: "https://www.instagram.com/afifa.aia",
+    tiktok: "",
+    youtube: "",
+    pressPhotos: "",
+    cvPdf: "",
   },
   voiceIntro: {
     enabled: true,

@@ -1,3 +1,4 @@
+import { ASSETS } from "@/data/assets";
 import type {
   CertificationItem,
   EducationItem,
@@ -143,6 +144,7 @@ export const educationItems: EducationItem[] = [
       id: "Pendidikan Bahasa Inggris",
     },
     period: "2023 – Present",
+    logoSrc: ASSETS.unisriLogo,
   },
   {
     id: "edu-sman1",

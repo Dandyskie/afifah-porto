@@ -22,6 +22,7 @@ export interface EducationItem {
   institution: string;
   program: BilingualText;
   period: string;
+  logoSrc?: string;
   activities?: string;
   skills?: string[];
 }

@@ -1,13 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-} from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, MapPin } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { ASSETS } from "@/data/assets";
 import { profile } from "@/data/profile";
@@ -18,13 +14,6 @@ export function HeroSection() {
   const { t } = useLanguage();
   const [imgError, setImgError] = useState(false);
   const shouldReduceMotion = useReducedMotion();
-  const sectionRef = useRef<HTMLElement | null>(null);
-
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end start"],
-  });
-  const portraitY = useTransform(scrollYProgress, [0, 1], [0, 20]);
 
   const fadeUp = (delay: number) =>
     shouldReduceMotion
@@ -36,17 +25,13 @@ export function HeroSection() {
         };
 
   return (
-    <section
-      ref={sectionRef}
-      id="home"
-      className="pt-8 pb-12 sm:pt-10 sm:pb-16 md:pt-14 md:pb-18"
-    >
+    <section id="home" className="pt-10 pb-14 sm:pt-12 sm:pb-16 md:py-20">
       <div className="mx-auto max-w-[1080px] px-5 sm:px-8 md:px-10">
-        <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-10 lg:gap-12">
+        <div className="grid grid-cols-1 items-center gap-10 md:grid-cols-12 md:gap-12">
           <div className="md:col-span-7">
             <motion.div
               {...fadeUp(0)}
-              className="mb-4 flex items-center gap-2.5 text-xs font-medium text-[var(--text-secondary)]"
+              className="mb-5 flex items-center gap-2.5 text-xs font-medium text-[var(--text-secondary)]"
             >
               <span
                 aria-hidden="true"
@@ -55,7 +40,7 @@ export function HeroSection() {
               <span className="leading-snug">{t.hero.status}</span>
             </motion.div>
 
-            <h1 className="font-serif text-[2.5rem] leading-[1.06] font-medium tracking-[-0.02em] text-[var(--text-primary)] sm:text-[3.125rem] md:text-[3.625rem]">
+            <h1 className="font-serif text-[2.375rem] leading-[1.14] font-medium tracking-[-0.02em] text-[var(--text-primary)] sm:text-[3rem] md:text-[3.5rem]">
               <SplitText
                 text={t.hero.headlinePrefix}
                 tag="span"
@@ -66,7 +51,7 @@ export function HeroSection() {
                 delay={55}
                 duration={0.85}
                 textAlign="left"
-                className="block"
+                className="block pb-1"
               />
               <SplitText
                 text={t.hero.headlineAccent}
@@ -78,26 +63,27 @@ export function HeroSection() {
                 delay={35}
                 duration={0.9}
                 textAlign="left"
-                className="block italic text-[var(--accent-text)]"
+                className="block pb-1 italic text-[var(--accent-text)]"
               />
             </h1>
 
             <motion.p
               {...fadeUp(0.2)}
-              className="mt-5 max-w-[56ch] text-[0.9375rem] leading-[1.7] text-[var(--text-secondary)] md:text-base md:leading-[1.68]"
+              className="mt-5 max-w-[54ch] text-[0.9375rem] leading-[1.75] text-[var(--text-secondary)] md:text-base md:leading-[1.7]"
             >
               {t.hero.subheadline}
             </motion.p>
 
             <motion.div
               {...fadeUp(0.28)}
-              className="mt-6 flex flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center"
+              className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center"
             >
               <a
                 href="#contact"
-                className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[var(--accent-text)] px-7 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent-deep)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-text)]"
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[var(--accent-text)] px-7 text-sm font-medium text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent-deep)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-text)]"
               >
-                {t.hero.primaryCta}
+                <span>{t.hero.primaryCta}</span>
+                <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
               </a>
               <a
                 href="#links"
@@ -120,14 +106,9 @@ export function HeroSection() {
                     ease: EDITORIAL_EASE,
                   },
                 })}
-            style={shouldReduceMotion ? undefined : { y: portraitY }}
             className="md:col-span-5"
           >
-            <div className="relative mx-auto max-w-[300px] sm:max-w-[340px] md:max-w-none">
-              <div
-                aria-hidden="true"
-                className="absolute inset-x-3 -top-2.5 bottom-7 rounded-t-full rounded-b-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/80"
-              />
+            <div className="mx-auto max-w-[300px] sm:max-w-[340px] md:max-w-none">
               <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-full rounded-b-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
                 {!imgError ? (
                   <Image
@@ -152,11 +133,14 @@ export function HeroSection() {
                 )}
               </div>
 
-              <div className="relative mt-3 flex items-center justify-between px-1 text-xs text-[var(--text-secondary)]">
+              <div className="mt-3.5 flex items-center justify-between gap-2 px-1 text-xs text-[var(--text-secondary)]">
                 <span className="font-serif text-sm italic text-[var(--text-primary)]">
                   {profile.fullName}
                 </span>
-                <span>Surakarta, ID</span>
+                <span className="inline-flex shrink-0 items-center gap-1">
+                  <MapPin className="h-3.5 w-3.5 text-[var(--accent-text)]" strokeWidth={1.5} />
+                  <span>Surakarta</span>
+                </span>
               </div>
             </div>
           </motion.div>
@@ -164,17 +148,17 @@ export function HeroSection() {
 
         <motion.div
           {...fadeUp(0.36)}
-          className="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--border-subtle)] md:mt-14 md:grid-cols-4"
+          className="mt-12 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--border-subtle)] md:mt-16 md:grid-cols-4"
         >
           {t.hero.highlights.map((item) => (
             <div
               key={item.value}
-              className="bg-[var(--bg-surface-alt)] px-4 py-4 sm:px-5 sm:py-5"
+              className="bg-[var(--bg-surface-alt)] px-5 py-5"
             >
               <p className="font-serif text-2xl font-semibold text-[var(--text-primary)] sm:text-[1.625rem]">
                 {item.value}
               </p>
-              <p className="mt-1 text-xs leading-snug text-[var(--text-secondary)]">
+              <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">
                 {item.label}
               </p>
             </div>

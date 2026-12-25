@@ -272,8 +272,8 @@ export const dictionary: Record<Lang, Dictionary> = {
       heading: "Collaborator Notes",
     },
     linksAndKit: {
-      eyebrow: "LINKS & MEDIA KIT",
-      heading: "Connect & Event Organizer Toolkit",
+      eyebrow: "LINKS & PROFILES",
+      heading: "Connect Across Platforms",
       socialColumnTitle: "Social & Quick Links",
       socials: {
         linkedinDesc: "Professional Network, Full Experience & Certifications",
@@ -459,8 +459,8 @@ export const dictionary: Record<Lang, Dictionary> = {
       heading: "Kata Kolaborator",
     },
     linksAndKit: {
-      eyebrow: "TAUTAN & MEDIA KIT",
-      heading: "Terhubung & Perangkat Event Organizer",
+      eyebrow: "TAUTAN & PROFIL",
+      heading: "Terhubung di Berbagai Platform",
       socialColumnTitle: "Tautan Sosial & Cepat",
       socials: {
         linkedinDesc: "Jejaring Profesional, Pengalaman Lengkap & Sertifikasi",

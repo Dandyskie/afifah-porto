@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Award, GraduationCap } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   certificationItems,
@@ -34,7 +35,7 @@ export function JourneySection() {
   return (
     <section
       id="journey"
-      className="border-y border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] py-14 sm:py-16 md:py-20"
+      className="border-y border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] py-16 sm:py-20 md:py-24"
     >
       <div className="mx-auto max-w-[1080px] px-5 sm:px-8 md:px-10">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
@@ -57,7 +58,7 @@ export function JourneySection() {
               delay={45}
               duration={0.85}
               textAlign="left"
-              className="mt-3 block max-w-xl font-serif text-[1.875rem] leading-[1.15] font-medium tracking-[-0.01em] text-[var(--text-primary)] md:text-[2.375rem]"
+              className="mt-3 block max-w-xl pb-1 font-serif text-[1.875rem] leading-[1.2] font-medium tracking-[-0.01em] text-[var(--text-primary)] md:text-[2.25rem]"
             />
           </div>
 
@@ -111,17 +112,17 @@ export function JourneySection() {
             }
             exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
             transition={{ duration: 0.28, ease: EDITORIAL_EASE }}
-            className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10"
+            className="mt-8 grid grid-cols-1 items-start gap-8 lg:grid-cols-12 lg:gap-10"
           >
-            <aside className="lg:sticky lg:top-24 lg:col-span-4 lg:self-start">
-              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-5 sm:p-6">
+            <aside className="lg:col-span-4">
+              <div className="rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6">
                 <p className="text-[0.6875rem] font-semibold tracking-[0.12em] uppercase text-[var(--accent-text)]">
                   {activeSummary.note}
                 </p>
                 <h3 className="mt-2 font-serif text-2xl leading-snug font-medium text-[var(--text-primary)]">
                   {activeSummary.title}
                 </h3>
-                <p className="mt-3 text-sm leading-[1.68] text-[var(--text-secondary)]">
+                <p className="mt-3 text-sm leading-[1.7] text-[var(--text-secondary)]">
                   {activeSummary.body}
                 </p>
 
@@ -141,47 +142,42 @@ export function JourneySection() {
 
             <div className="lg:col-span-8">
               {activeTab !== "education" ? (
-                <div className="space-y-6 border-l border-[var(--border-subtle)] pl-5 sm:space-y-7 sm:pl-7">
+                <div className="space-y-4">
                   {activeItems.map((item) => (
                     <article
                       key={item.id}
-                      className="relative rounded-xl border border-[var(--border-subtle)]/80 bg-[var(--bg-primary)] p-5 transition-colors hover:border-[var(--accent-primary)]/60"
+                      className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-5 transition-colors hover:border-[var(--accent-primary)]/70 sm:p-6"
                     >
-                      <span
-                        aria-hidden="true"
-                        className="absolute top-6 -left-[25.5px] h-2.5 w-2.5 rounded-full bg-[var(--accent-text)] ring-4 ring-[var(--bg-surface-alt)] sm:-left-[33.5px]"
-                      />
-
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <div className="flex flex-wrap items-center gap-2.5">
                         <span className="text-xs font-semibold tracking-wider uppercase text-[var(--accent-text)]">
                           {item.period}
                         </span>
                         {item.workMode && (
-                          <span className="rounded-md bg-[var(--bg-surface)] px-2 py-0.5 text-[0.6875rem] font-medium text-[var(--text-secondary)]">
+                          <span className="rounded-md bg-[var(--bg-surface)] px-2.5 py-0.5 text-[0.6875rem] font-medium text-[var(--text-secondary)]">
                             {item.workMode}
                           </span>
                         )}
                         {item.category && (
-                          <span className="rounded-md bg-[var(--bg-surface)] px-2 py-0.5 text-[0.6875rem] font-medium text-[var(--accent-secondary-text)]">
+                          <span className="rounded-md bg-[var(--bg-surface)] px-2.5 py-0.5 text-[0.6875rem] font-medium text-[var(--accent-secondary-text)]">
                             {item.category}
                           </span>
                         )}
                       </div>
 
-                      <h3 className="mt-1.5 text-lg leading-snug font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
+                      <h3 className="mt-2 text-lg leading-snug font-semibold tracking-[-0.01em] text-[var(--text-primary)]">
                         {item.role[lang]}
                       </h3>
-                      <p className="mt-0.5 text-sm font-medium text-[var(--text-secondary)]">
+                      <p className="mt-1 text-sm font-medium text-[var(--text-secondary)]">
                         {item.organization}
                         {item.location ? ` · ${item.location}` : ""}
                       </p>
 
-                      <p className="mt-2.5 max-w-[62ch] text-[0.9375rem] leading-[1.68] text-[var(--text-secondary)]">
+                      <p className="mt-3 max-w-[62ch] text-[0.9375rem] leading-[1.7] text-[var(--text-secondary)]">
                         {item.summary[lang]}
                       </p>
 
                       {item.skills && item.skills.length > 0 && (
-                        <p className="mt-3 border-t border-[var(--border-subtle)]/70 pt-2.5 text-xs font-medium text-[var(--text-secondary)]">
+                        <p className="mt-4 border-t border-[var(--border-subtle)]/70 pt-3 text-xs font-medium text-[var(--text-secondary)]">
                           {item.skills.join(" · ")}
                         </p>
                       )}
@@ -197,24 +193,45 @@ export function JourneySection() {
                     {educationItems.map((edu) => (
                       <article
                         key={edu.id}
-                        className="rounded-xl border border-[var(--border-subtle)]/80 bg-[var(--bg-primary)] p-5"
+                        className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-5"
                       >
-                        <span className="text-xs font-semibold tracking-wider uppercase text-[var(--accent-text)]">
-                          {edu.period}
-                        </span>
-                        <h4 className="mt-1.5 text-base font-semibold text-[var(--text-primary)]">
-                          {edu.institution}
-                        </h4>
-                        <p className="mt-0.5 text-sm font-medium text-[var(--text-secondary)]">
-                          {edu.program[lang]}
-                        </p>
+                        <div className="flex items-start gap-3.5">
+                          {edu.logoSrc ? (
+                            <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg border border-[var(--border-subtle)] bg-white p-1">
+                              <Image
+                                src={edu.logoSrc}
+                                alt={edu.institution}
+                                fill
+                                sizes="44px"
+                                className="object-contain p-0.5"
+                              />
+                            </div>
+                          ) : (
+                            <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] text-[var(--accent-text)]">
+                              <GraduationCap className="h-5 w-5" strokeWidth={1.5} />
+                            </span>
+                          )}
+
+                          <div className="min-w-0">
+                            <span className="text-xs font-semibold tracking-wider uppercase text-[var(--accent-text)]">
+                              {edu.period}
+                            </span>
+                            <h4 className="mt-1 text-base leading-snug font-semibold text-[var(--text-primary)]">
+                              {edu.institution}
+                            </h4>
+                            <p className="mt-0.5 text-sm font-medium text-[var(--text-secondary)]">
+                              {edu.program[lang]}
+                            </p>
+                          </div>
+                        </div>
+
                         {edu.activities && (
-                          <p className="mt-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+                          <p className="mt-3 text-xs leading-relaxed text-[var(--text-secondary)]">
                             {t.journey.activitiesLabel}: {edu.activities}
                           </p>
                         )}
                         {edu.skills && edu.skills.length > 0 && (
-                          <p className="mt-2.5 border-t border-[var(--border-subtle)]/70 pt-2 text-xs font-medium text-[var(--text-secondary)]">
+                          <p className="mt-3 border-t border-[var(--border-subtle)]/70 pt-2.5 text-xs font-medium text-[var(--text-secondary)]">
                             {edu.skills.join(" · ")}
                           </p>
                         )}
@@ -229,19 +246,28 @@ export function JourneySection() {
                     {certificationItems.map((cert) => (
                       <article
                         key={cert.id}
-                        className="rounded-xl border border-[var(--border-subtle)]/80 bg-[var(--bg-primary)] p-5"
+                        className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] p-5"
                       >
-                        <span className="text-xs font-semibold tracking-wider uppercase text-[var(--accent-text)]">
-                          {cert.issued}
-                        </span>
-                        <h4 className="mt-1.5 text-base font-semibold text-[var(--text-primary)]">
-                          {cert.title}
-                        </h4>
-                        <p className="mt-0.5 text-sm font-medium text-[var(--text-secondary)]">
-                          {cert.issuer}
-                        </p>
+                        <div className="flex items-start gap-3.5">
+                          <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] text-[var(--accent-text)]">
+                            <Award className="h-5 w-5" strokeWidth={1.5} />
+                          </span>
+
+                          <div className="min-w-0">
+                            <span className="text-xs font-semibold tracking-wider uppercase text-[var(--accent-text)]">
+                              {cert.issued}
+                            </span>
+                            <h4 className="mt-1 text-base leading-snug font-semibold text-[var(--text-primary)]">
+                              {cert.title}
+                            </h4>
+                            <p className="mt-0.5 text-sm font-medium text-[var(--text-secondary)]">
+                              {cert.issuer}
+                            </p>
+                          </div>
+                        </div>
+
                         {cert.skills && cert.skills.length > 0 && (
-                          <p className="mt-2.5 border-t border-[var(--border-subtle)]/70 pt-2 text-xs font-medium text-[var(--text-secondary)]">
+                          <p className="mt-3 border-t border-[var(--border-subtle)]/70 pt-2.5 text-xs font-medium text-[var(--text-secondary)]">
                             {cert.skills.join(" · ")}
                           </p>
                         )}

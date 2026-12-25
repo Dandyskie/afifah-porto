@@ -8,7 +8,7 @@ import {
   useScroll,
   useSpring,
 } from "framer-motion";
-import { Globe, Menu, X } from "lucide-react";
+import { ArrowRight, Globe, Menu, X } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { profile } from "@/data/profile";
 import { EDITORIAL_EASE } from "@/components/MotionReveal";
@@ -93,22 +93,23 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-2.5">
-          <div className="hidden md:block">{renderLanguageSwitch()}</div>
-
-          <a
-            href="#contact"
-            className="inline-flex h-11 items-center rounded-full bg-[var(--accent-text)] px-5 text-xs font-semibold tracking-wide text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent-deep)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-text)]"
-          >
-            {t.nav.book}
-          </a>
+        <div className="flex items-center gap-3">
+          <div className="hidden items-center gap-3 md:flex">
+            {renderLanguageSwitch()}
+            <a
+              href="#contact"
+              className="inline-flex h-10 items-center rounded-full bg-[var(--accent-text)] px-5 text-xs font-semibold tracking-wide text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent-deep)] active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-text)]"
+            >
+              {t.nav.book}
+            </a>
+          </div>
 
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? t.nav.closeMenu : t.nav.openMenu}
-            className="inline-flex h-11 items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] px-3.5 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-text)] md:hidden"
+            className="inline-flex h-11 items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface-alt)] px-4 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent-text)] md:hidden"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" strokeWidth={1.5} />
@@ -146,14 +147,14 @@ export function Navbar() {
             transition={{ duration: 0.25, ease: EDITORIAL_EASE }}
             className="overflow-hidden border-t border-[var(--border-subtle)] bg-[var(--bg-primary)] md:hidden"
           >
-            <div className="px-5 pt-3 pb-6">
+            <div className="px-5 pt-4 pb-6">
               <div className="divide-y divide-[var(--border-subtle)]/70">
                 {navLinks.map((item, idx) => (
                   <a
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileOpen(false)}
-                    className="flex min-h-[48px] items-center justify-between py-2 text-[0.9375rem] font-medium text-[var(--text-primary)] transition-colors hover:text-[var(--accent-text)]"
+                    className="flex min-h-[48px] items-center justify-between py-2.5 text-[0.9375rem] font-medium text-[var(--text-primary)] transition-colors hover:text-[var(--accent-text)]"
                   >
                     <span className="flex items-baseline gap-3">
                       <span className="font-serif text-sm italic text-[var(--accent-text)]">
@@ -161,9 +162,10 @@ export function Navbar() {
                       </span>
                       <span>{item.label}</span>
                     </span>
-                    <span className="text-xs text-[var(--text-secondary)]">
-                      →
-                    </span>
+                    <ArrowRight
+                      className="h-4 w-4 text-[var(--text-secondary)]"
+                      strokeWidth={1.5}
+                    />
                   </a>
                 ))}
               </div>
@@ -177,6 +179,17 @@ export function Navbar() {
                   <span>{t.nav.languageLabel}</span>
                 </div>
                 {renderLanguageSwitch(true)}
+              </div>
+
+              <div className="mt-5">
+                <a
+                  href="#contact"
+                  onClick={() => setMobileOpen(false)}
+                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-[var(--accent-text)] px-5 text-sm font-medium text-white transition-colors hover:bg-[var(--accent-deep)]"
+                >
+                  <span>{t.hero.primaryCta}</span>
+                  <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                </a>
               </div>
             </div>
           </motion.nav>

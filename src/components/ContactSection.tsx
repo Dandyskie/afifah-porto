@@ -20,9 +20,9 @@ export function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-14 sm:py-16 md:py-20">
+    <section id="contact" className="py-16 sm:py-20 md:py-24">
       <div className="mx-auto max-w-[1080px] px-5 sm:px-8 md:px-10">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-12">
+        <div className="grid grid-cols-1 items-start gap-10 md:grid-cols-12 md:gap-12">
           <div className="md:col-span-6">
             <MotionReveal>
               <p className="text-[0.6875rem] leading-[1.2] font-semibold tracking-[0.12em] uppercase text-[var(--accent-text)] md:text-xs">
@@ -42,11 +42,11 @@ export function ContactSection() {
               delay={45}
               duration={0.85}
               textAlign="left"
-              className="mt-3 block font-serif text-[2rem] leading-[1.12] font-medium tracking-[-0.015em] text-[var(--text-primary)] md:text-[2.5rem]"
+              className="mt-3 block pb-1 font-serif text-[2rem] leading-[1.18] font-medium tracking-[-0.015em] text-[var(--text-primary)] md:text-[2.5rem]"
             />
 
             <MotionReveal delay={0.1}>
-              <p className="mt-4 max-w-[50ch] text-[0.9375rem] leading-[1.7] text-[var(--text-secondary)] md:text-base">
+              <p className="mt-4 max-w-[50ch] text-[0.9375rem] leading-[1.75] text-[var(--text-secondary)] md:text-base">
                 {t.contact.subtext}
               </p>
               <p className="mt-6 max-w-[50ch] border-t border-[var(--border-subtle)] pt-4 text-xs leading-relaxed text-[var(--text-secondary)]">
@@ -64,7 +64,10 @@ export function ContactSection() {
                 <MessageCircle className="h-4 w-4" strokeWidth={1.5} />
                 <span>{t.contact.whatsappTitle}</span>
               </div>
-              <p className="mt-2 max-w-[46ch] text-sm leading-relaxed text-[var(--text-secondary)]">
+              <p className="mt-2 font-serif text-xl font-medium text-[var(--text-primary)]">
+                +62 877-1765-3313
+              </p>
+              <p className="mt-1.5 max-w-[46ch] text-sm leading-relaxed text-[var(--text-secondary)]">
                 {t.contact.whatsappDesc}
               </p>
               <div className="mt-5">
